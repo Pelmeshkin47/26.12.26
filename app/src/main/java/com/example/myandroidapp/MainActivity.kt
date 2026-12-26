@@ -39,6 +39,6 @@ class MainActivity : AppCompatActivity() {
         dialog?.dismiss()
         dialog = AlertDialog.Builder(this)
             .setTitle("С Новым годом!")
-            .setMessage("Счастья, тепла и удачи в новом году.")
+            .setMessage("Пельменей и пельменей в новом году!")
             .setPositiveButton("Спасибо", null)
             .show() } }
