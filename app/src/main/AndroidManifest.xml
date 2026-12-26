@@ -4,7 +4,7 @@
     android:allowBackup="true"
     android:roundIcon="@drawable/app_icon"
     android:icon="@drawable/app_icon"
-    android:label="Pelmeni"
+    android:label="BESTAPP47BROOMG6767BOOMMOG"
     android:supportsRtl="true"
     android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
     <activity
