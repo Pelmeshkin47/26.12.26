@@ -1,50 +1,42 @@
-package com.example.myandroidapp
-import android.media.AudioAttributes
-import android.media.AudioFormat
-import android.media.AudioTrack
+package com.example.newyearpopup
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import kotlin.math.sin
 class MainActivity : AppCompatActivity() {
-    private var track: AudioTrack? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private var dialog: AlertDialog? = null
+    private var isActive = false
+    private val popupRunnable = object : Runnable {
+        override fun run(){
+            if (!isActive || isFinishing || isDestroyed) return
+            showNewYearDialog()
+            handler.postDelayed(this, 5000L) } }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val tv = TextView(this).apply {
-            text = "Нажми на экран для звука"
-            textSize = 22f
+            text = "Новый Год!"
+            textSize = 20f
             gravity = Gravity.CENTER
-            setOnClickListener { playBeep() } }
-        setContentView(tv)
-        playBeep() }
-    private fun playBeep() {
-        track?.stop()
-        track?.release()
-        val sampleRate = 22050
-        val count = sampleRate / 4
-        val pcm = ShortArray(count) { i ->
-            val env = 1.0 - i.toDouble() / count
-            (sin(2.0 * Math.PI * 660.0 * i / sampleRate) * env * Short.MAX_VALUE * 0.4)
-                .toInt().toShort() }
-        track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build())
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(sampleRate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build())
-            .setBufferSizeInBytes(pcm.size * 2)
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .build().apply {
-                write(pcm, 0, pcm.size)
-                play() }}
-    override fun onDestroy() {
-        track?.release()
-        track = null
-        super.onDestroy() } }
+            setPadding(32, 32, 32, 32) }
+        setContentView(tv)}
+    override fun onResume() {
+        super.onResume()
+        isActive = true
+        handler.removeCallbacks(popupRunnable)
+        handler.postDelayed(popupRunable, 5000L) }
+    override fun onPause() {
+        isActive = false
+        handler.removeCallbacks(popusRunnable)
+        dialog?.dismiss()
+    }
+    private fun showNewYearDialog() {
+        dialog?.dismiss()
+        dialog = AlertDialog.Builder(this)
+            .setTitle("С новым годом!")
+            .setMessage("Пельменей и пельменей в новом году!")
+            .setPositiveButton("Спасибо 47", null)
+            .show() } }
