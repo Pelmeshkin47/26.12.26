@@ -11,32 +11,34 @@ class MainActivity : AppCompatActivity() {
     private var dialog: AlertDialog? = null
     private var isActive = false
     private val popupRunnable = object : Runnable {
-        override fun run(){
+        override fun run() {
             if (!isActive || isFinishing || isDestroyed) return
             showNewYearDialog()
             handler.postDelayed(this, 5000L) } }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val tv = TextView(this).apply {
-            text = "Новый Год!"
+            text = "Окно с Новым годом появляется каждые 5 секунд"
             textSize = 20f
             gravity = Gravity.CENTER
             setPadding(32, 32, 32, 32) }
-        setContentView(tv)}
+        setContentView(tv) }
     override fun onResume() {
         super.onResume()
         isActive = true
         handler.removeCallbacks(popupRunnable)
-        handler.postDelayed(popupRunable, 5000L) }
+        handler.postDelayed(popupRunnable, 5000L) }
     override fun onPause() {
         isActive = false
-        handler.removeCallbacks(popusRunnable)
+        handler.removeCallbacks(popupRunnable)
         dialog?.dismiss()
+        dialog = null
+        super.onPause()
     }
     private fun showNewYearDialog() {
         dialog?.dismiss()
         dialog = AlertDialog.Builder(this)
-            .setTitle("С новым годом!")
-            .setMessage("Пельменей и пельменей в новом году!")
-            .setPositiveButton("Спасибо 47", null)
+            .setTitle("С Новым годом!")
+            .setMessage("Счастья, тепла и удачи в новом году.")
+            .setPositiveButton("Спасибо", null)
             .show() } }
